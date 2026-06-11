@@ -1,0 +1,101 @@
+1:time="2026-06-11T15:34:11+09:00" level=warning msg="The \"kL9\" variable is not set. Defaulting to a blank string."
+2:time="2026-06-11T15:34:11+09:00" level=warning msg="The \"kL9\" variable is not set. Defaulting to a blank string."
+3:--progress is a global compose flag, better use `docker compose --progress xx build ...
+4:time="2026-06-11T15:34:11+09:00" level=warning msg="The \"kL9\" variable is not set. Defaulting to a blank string."
+5:time="2026-06-11T15:34:11+09:00" level=warning msg="The \"kL9\" variable is not set. Defaulting to a blank string."
+6: Image fruitstore-backend Building 
+7:#1 [internal] load local bake definitions
+8:#1 reading from stdin 555B 0.0s done
+9:#1 DONE 0.0s
+11:#2 [internal] load build definition from Dockerfile
+12:#2 transferring dockerfile: 1.11kB done
+13:#2 DONE 0.0s
+15:#3 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre-alpine
+16:#3 DONE 0.7s
+18:#4 [internal] load metadata for docker.io/library/eclipse-temurin:17-jdk-alpine
+19:#4 DONE 0.7s
+21:#5 [internal] load .dockerignore
+22:#5 transferring context: 2B done
+23:#5 DONE 0.0s
+25:#6 [builder 1/9] FROM docker.io/library/eclipse-temurin:17-jdk-alpine@sha256:5d14725f0e49e19df217f6ce179039f01ca25f5f9aa958573b467312599ca246
+26:#6 resolve docker.io/library/eclipse-temurin:17-jdk-alpine@sha256:5d14725f0e49e19df217f6ce179039f01ca25f5f9aa958573b467312599ca246 0.0s done
+27:#6 DONE 0.0s
+29:#7 [builder 2/9] WORKDIR /app
+30:#7 CACHED
+32:#8 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:17-jre-alpine@sha256:b0ae54a36f82e04dc6c45e40ca5c55762e20b9a0858ee457faf557d440a9b571
+33:#8 resolve docker.io/library/eclipse-temurin:17-jre-alpine@sha256:b0ae54a36f82e04dc6c45e40ca5c55762e20b9a0858ee457faf557d440a9b571 0.0s done
+34:#8 DONE 0.0s
+36:#9 [stage-1 2/4] WORKDIR /app
+37:#9 CACHED
+39:#10 [internal] load build context
+40:#10 transferring context: 1.11kB done
+41:#10 DONE 0.0s
+43:#11 [builder 3/9] COPY gradlew .
+44:#11 DONE 0.0s
+46:#12 [stage-1 3/4] RUN addgroup -S fruitshop && adduser -S fruitshop -G fruitshop
+47:#12 ...
+49:#13 [builder 4/9] COPY gradle gradle
+50:#13 DONE 0.0s
+52:#14 [builder 5/9] COPY build.gradle .
+53:#14 DONE 0.0s
+55:#15 [builder 6/9] COPY settings.gradle* .
+56:#15 DONE 0.0s
+58:#12 [stage-1 3/4] RUN addgroup -S fruitshop && adduser -S fruitshop -G fruitshop
+59:#12 DONE 0.2s
+61:#16 [builder 7/9] RUN sed -i 's/\r//' gradlew &&     chmod +x gradlew &&     ./gradlew dependencies --no-daemon
+62:#16 0.338 Downloading https://services.gradle.org/distributions/gradle-8.7-bin.zip
+63:#16 0.889 ............10%.............20%.............30%.............40%............50%.............60%.............70%.............80%.............90%............100%
+64:#16 18.25 
+65:#16 18.25 Welcome to Gradle 8.7!
+66:#16 18.25 
+67:#16 18.25 Here are the highlights of this release:
+68:#16 18.25  - Compiling and testing with Java 22
+69:#16 18.25  - Cacheable Groovy script compilation
+70:#16 18.25  - New methods in lazy collection properties
+71:#16 18.25 
+72:#16 18.25 For more details see https://docs.gradle.org/8.7/release-notes.html
+73:#16 18.25 
+74:#16 18.35 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+75:#16 19.15 Daemon will be stopped at the end of the build 
+76:#16 29.25 
+77:#16 29.25 FAILURE: Build failed with an exception.
+78:#16 29.25 
+79:#16 29.25 * Where:
+80:#16 29.25 Build file '/app/build.gradle' line: 3
+81:#16 29.25 
+82:#16 29.25 * What went wrong:
+83:#16 29.25 An exception occurred applying plugin request [id: 'org.springframework.boot', version: '4.0.6']
+84:#16 29.25 > Failed to apply plugin 'org.springframework.boot'.
+85:#16 29.25    > Spring Boot plugin requires Gradle 8.x (8.14 or later) or 9.x. The current version is Gradle 8.7
+86:#16 29.25 
+87:#16 29.25 * Try:
+88:#16 29.25 > Run with --stacktrace option to get the stack trace.
+89:#16 29.25 > Run with --info or --debug option to get more log output.
+90:#16 29.25 > Run with --scan to get full insights.
+91:#16 29.25 > Get more help at https://help.gradle.org.
+92:#16 29.25 
+93:#16 29.25 BUILD FAILED in 28s
+94:#16 ERROR: process "/bin/sh -c sed -i 's/\\r//' gradlew &&     chmod +x gradlew &&     ./gradlew dependencies --no-daemon" did not complete successfully: exit code: 1
+95:------
+96: > [builder 7/9] RUN sed -i 's/\r//' gradlew &&     chmod +x gradlew &&     ./gradlew dependencies --no-daemon:
+97:29.25 > Failed to apply plugin 'org.springframework.boot'.
+98:29.25    > Spring Boot plugin requires Gradle 8.x (8.14 or later) or 9.x. The current version is Gradle 8.7
+99:29.25 
+100:29.25 * Try:
+101:29.25 > Run with --stacktrace option to get the stack trace.
+102:29.25 > Run with --info or --debug option to get more log output.
+103:29.25 > Run with --scan to get full insights.
+104:29.25 > Get more help at https://help.gradle.org.
+105:29.25 
+106:29.25 BUILD FAILED in 28s
+107:------
+108:WARNING: The "kL9" variable is not set. Defaulting to a blank string.
+110:Dockerfile:10
+112:--------------------
+114:   9 |     
+116:  10 | >>> RUN sed -i 's/\r//' gradlew && \
+118:  11 | >>>     chmod +x gradlew && \
+120:  12 | >>>     ./gradlew dependencies --no-daemon
+122:  13 |     
+124:--------------------
+126:failed to solve: process "/bin/sh -c sed -i 's/\\r//' gradlew &&     chmod +x gradlew &&     ./gradlew dependencies --no-daemon" did not complete successfully: exit code: 1
